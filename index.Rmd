@@ -1,0 +1,23 @@
+
+---
+title: "Cecilia Zhu"
+output: html_document
+---
+
+# Welcome!
+
+Hi! I'm Cecilia Zhu, a Master of Public Health (MPH) student in Health Policy and Management at Columbia University's Mailman School of Public Health. I am also pursuing a certificate in Applied Biostatistics and Data Science.
+
+I earned my Bachelor of Arts in Psychology with a minor in Public Health from the University of Southern California.
+
+## About Me
+
+My academic and professional interests include healthcare operations, data analytics, healthcare strategy, and improving access to healthcare services.
+
+I have gained experience in healthcare research, consulting, and community-based services. Most recently, I worked with ADAPT Community Network, supporting initiatives focused on assistive technology and improving independence for individuals with disabilities.
+
+## What You'll Find Here
+
+This website provides an overview of my academic background, professional experience, and data science projects.
+
+Thank you for visiting!
