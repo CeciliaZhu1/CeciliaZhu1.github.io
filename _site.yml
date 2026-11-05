@@ -9,6 +9,9 @@ navbar:
       href: index.html
     - text: "Resume"
       href: resume.html
+    - text: "Dashboard"
+      href: dashboard.html
+
   right:
     - icon: fa-envelope fa-lg
       href: mailto:cz2922@cumc.columbia.edu

@@ -1,0 +1,125 @@
+
+---
+title: "New York Weather Dashboard"
+output:
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: scroll
+---
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(p8105.datasets)
+library(plotly)
+library(flexdashboard)
+
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE
+)
+
+# Load NOAA weather observations.
+data("ny_noaa")
+
+# Prepare weather data from the Central Park station.
+central_park_weather =
+  ny_noaa |>
+  filter(id == "USW00094728") |>
+  mutate(
+    date = as.Date(date),
+    year = lubridate::year(date),
+    month = lubridate::month(date, label = TRUE),
+    tmax_c = as.numeric(tmax) / 10,
+    tmin_c = as.numeric(tmin) / 10,
+    prcp_mm = prcp / 10
+  )
+
+```
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+
+### Temperature Trends
+
+```{r temperature-trends}
+# Calculate the annual mean of daily maximum temperatures.
+annual_temperature =
+  central_park_weather |>
+  group_by(year) |>
+  summarise(
+    mean_max_temp_c = mean(tmax_c, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+# Create an interactive line plot.
+annual_temperature |>
+  plot_ly(
+    x = ~year,
+    y = ~mean_max_temp_c,
+    type = "scatter",
+    mode = "lines+markers",
+    name = "Mean maximum temperature"
+  ) |>
+  layout(
+    xaxis = list(title = "Year"),
+    yaxis = list(title = "Mean daily maximum temperature (°C)")
+  )
+```
+
+
+Column {data-width=350}
+-----------------------------------------------------------------------
+
+### Monthly Precipitation
+
+Average monthly precipitation is calculated from the total precipitation recorded in each calendar month between 1981 and 2010.
+
+```{r monthly-precipitation}
+# Calculate total precipitation for each month and year.
+monthly_precipitation =
+  central_park_weather |>
+  group_by(year, month) |>
+  summarise(
+    total_prcp_mm = sum(prcp_mm, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  group_by(month) |>
+  summarise(
+    mean_prcp_mm = mean(total_prcp_mm),
+    .groups = "drop"
+  )
+
+# Create an interactive bar plot.
+monthly_precipitation |>
+  plot_ly(
+    x = ~month,
+    y = ~mean_prcp_mm,
+    type = "bar",
+    name = "Average monthly precipitation"
+  ) |>
+  layout(
+    xaxis = list(title = "Month"),
+    yaxis = list(title = "Average monthly precipitation (mm)")
+  )
+```
+
+### Temperature Distribution
+
+Daily minimum temperatures are compared across months to illustrate seasonal variation and differences in temperature distributions.
+
+```{r temperature-distribution}
+# Create an interactive box plot of daily minimum temperatures.
+central_park_weather |>
+  plot_ly(
+    x = ~month,
+    y = ~tmin_c,
+    type = "box",
+    name = "Daily minimum temperature"
+  ) |>
+  layout(
+    xaxis = list(title = "Month"),
+    yaxis = list(title = "Daily minimum temperature (°C)")
+  )
+```
+
