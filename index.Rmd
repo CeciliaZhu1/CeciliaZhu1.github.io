@@ -1,7 +1,6 @@
 
 ---
 title: "Cecilia Zhu"
-output: html_document
 ---
 
 # Welcome!

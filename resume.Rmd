@@ -1,0 +1,55 @@
+
+---
+title: "Academic and Professional Experience"
+---
+
+## Education
+
+### Columbia University Mailman School of Public Health
+**Master of Public Health in Health Policy and Management**  
+*Expected June 2027*
+
+Certificate: Applied Biostatistics and Data Science.
+
+### University of Southern California
+**Bachelor of Arts in Psychology**  
+*Graduated May 2025*
+
+Minor: Public Health.
+
+## Professional Experience
+
+### ADAPT Community Network
+**Graduate Intern | 2026**
+
+I supported the development and operation of the Smart Living Center, an assistive technology demonstration space designed to promote independence among individuals with intellectual and developmental disabilities.
+
+My responsibilities included inventory management, device documentation, visitor engagement, and coordination with internal teams and external partners.
+
+### Columbia University
+**Graduate Research Fellow | 2025**
+
+I contributed to qualitative research by coding interviews, conducting literature reviews, preparing tables and figures, and supporting manuscript development.
+
+### Roland Berger
+**Consulting Intern | 2024**
+
+I supported strategy consulting projects through competitive benchmarking, market research, consumer insights analysis, and data organization.
+
+### Beijing RongTong Capital
+**Investment Strategy Intern | 2023–2024**
+
+I conducted research on medical technology companies and contributed to investment strategy analysis.
+
+### Zhejiang Conba Pharmaceutical
+**Healthcare Strategy Intern | 2022–2023**
+
+I supported healthcare industry research and strategic analysis.
+
+## Technical Skills
+
+**Programming and Statistical Analysis:** R, Python, SQL, SAS, Stata, and SPSS.
+
+**Data Analysis and Visualization:** Excel, data cleaning, statistical modeling, and data visualization.
+
+**Qualitative Research:** NVivo, interview coding, and thematic analysis.
